@@ -72,7 +72,6 @@
 </head>
 <body>
 
-<!-- HEADER LANGSUNG DITEMPEL, GAK PAKE FETCH LAGI -->
 <header id="header">
   <div style="max-width:600px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
     <a href="index.html" style="text-decoration:none;color:#fff;line-height:1">
@@ -103,7 +102,7 @@
     </div>
   </div>
 
-  <div class="judul"><b>HONDA BeAT</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
+  <div class="judul"><b>HONDA GENIO</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
 
   <div class="wrap">
     <div class="slider-wrap">
@@ -165,7 +164,6 @@
   </div>
 </div>
 
-<!-- FOOTER LANGSUNG DITEMPEL JUGA -->
 <footer id="footer">
   <b>NSS KAPUAS</b><br>
   Dealer Resmi Sepeda Motor Honda - Kapuas<br>
@@ -180,11 +178,9 @@ let isProgrammatic=false;
 let timerMain=null;
 let timerAtas=null;
 let timerBawah=null;
-
 function setActive(i){
   idx=i;
   thumbs.forEach((t,j)=>t.classList.toggle('active',j===i));
-  // cuma geser thumbnailnya aja, jangan scroll halaman
   const th=thumbs[i];
   const wrap=document.getElementById('thumbs');
   wrap.scrollTo({left: th.offsetLeft - wrap.clientWidth/2 + th.clientWidth/2, behavior:'smooth'});
@@ -209,8 +205,6 @@ slider.addEventListener('scroll',()=>{
     if(n!==idx) setActive(n);
   }, 80);
 });
-
-// ===== BANNER ATAS A1 + A2 =====
 const bannerAtasSlider=document.getElementById('bannerAtasSlider');
 const bannerAtasDots=document.querySelectorAll('#bannerAtasDots span');
 let bannerAtasIdx=0;
@@ -219,10 +213,7 @@ function pilihBannerAtas(i){
   bannerAtasSlider.scrollTo({left: bannerAtasSlider.clientWidth*i, behavior:'smooth'});
   bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-setInterval(()=>{
-  let n=bannerAtasIdx+1; if(n>1) n=0;
-  pilihBannerAtas(n);
-},4000);
+setInterval(()=>{ let n=bannerAtasIdx+1; if(n>1) n=0; pilihBannerAtas(n); },4000);
 bannerAtasSlider.addEventListener('scroll',()=>{
   clearTimeout(timerAtas);
   timerAtas=setTimeout(()=>{
@@ -230,8 +221,6 @@ bannerAtasSlider.addEventListener('scroll',()=>{
     if(n!==bannerAtasIdx){ bannerAtasIdx=n; bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
   },80);
 });
-
-// ===== BANNER BAWAH B1 + B2 =====
 const bannerBawahSlider=document.getElementById('bannerBawahSlider');
 const bannerBawahDots=document.querySelectorAll('#bannerBawahDots span');
 let bannerBawahIdx=0;
@@ -240,10 +229,7 @@ function pilihBannerBawah(i){
   bannerBawahSlider.scrollTo({left: bannerBawahSlider.clientWidth*i, behavior:'smooth'});
   bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-setInterval(()=>{
-  let n=bannerBawahIdx+1; if(n>1) n=0;
-  pilihBannerBawah(n);
-},4000);
+setInterval(()=>{ let n=bannerBawahIdx+1; if(n>1) n=0; pilihBannerBawah(n); },4000);
 bannerBawahSlider.addEventListener('scroll',()=>{
   clearTimeout(timerBawah);
   timerBawah=setTimeout(()=>{
@@ -251,12 +237,8 @@ bannerBawahSlider.addEventListener('scroll',()=>{
     if(n!==bannerBawahIdx){ bannerBawahIdx=n; bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
   },80);
 });
-
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=696229520&single=true&output=csv";
-function openHarga(){
-  document.getElementById('hargaOverlay').classList.add('open');
-  loadHarga();
-}
+function openHarga(){ document.getElementById('hargaOverlay').classList.add('open'); loadHarga(); }
 function closeHarga(){ document.getElementById('hargaOverlay').classList.remove('open'); }
 async function loadHarga(){
   const box = document.getElementById('hargaContent');
