@@ -27,17 +27,24 @@
   .judul{ text-align:center; padding:16px 0 0; }
   .judul b{font-size:22px}
   .judul span{font-size:12px;color:#888}
+
+  /* ===== BANNER ATAS JADI SLIDER ===== */
   .banner-atas{max-width:600px;margin:12px auto 0;padding:0 16px}
-  .banner-atas img{width:100%;display:block;border-radius:14px}
+  .banner-atas-wrap{position:relative;border-radius:14px;overflow:hidden}
+  .banner-atas-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .banner-atas-slider::-webkit-scrollbar{display:none}
+  .banner-atas-slide{min-width:100%;scroll-snap-align:center}
+  .banner-atas-slide img{width:100%;display:block}
+  .banner-dots{text-align:center;margin-top:8px}
+  .banner-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
+  .banner-dots span.active{background:#e60012}
+
   .banner-bawah{max-width:600px;margin:0 auto;padding:0 16px 16px}
   .banner-bawah-wrap{position:relative;border-radius:14px;overflow:hidden}
   .banner-bawah-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
   .banner-bawah-slider::-webkit-scrollbar{display:none}
   .banner-bawah-slide{min-width:100%;scroll-snap-align:center}
   .banner-bawah-slide img{width:100%;display:block}
-  .banner-dots{text-align:center;margin-top:8px}
-  .banner-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
-  .banner-dots span.active{background:#e60012}
 
   /* ===== DAFTAR HARGA LIVE ===== */
   .harga-btn-wrap{ text-align:center; margin:16px 0; }
@@ -70,7 +77,19 @@
 
 <div id="header"></div>
 
-  <div class="banner-atas"><img src="assets/images/matic/beat/A1.webp"></div>
+  <!-- BANNER ATAS - UDAH JADI SLIDER A1 + A2 -->
+  <div class="banner-atas">
+    <div class="banner-atas-wrap">
+      <div class="banner-atas-slider" id="bannerAtasSlider">
+        <div class="banner-atas-slide"><img src="assets/images/matic/beat/A1.webp"></div>
+        <div class="banner-atas-slide"><img src="assets/images/matic/beat/A2.webp"></div>
+      </div>
+    </div>
+    <div class="banner-dots" id="bannerAtasDots">
+      <span class="active" onclick="pilihBannerAtas(0)"></span>
+      <span onclick="pilihBannerAtas(1)"></span>
+    </div>
+  </div>
 
   <div class="judul"><b>HONDA GENIO</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
 
@@ -93,18 +112,16 @@
     <div class="thumbs" id="thumbs">
       <div class="thumb active" onclick="pilih(0)"><img src="assets/images/matic/beat/beat-cbs-bh.webp"><span>TIPE-CBS (MJ2)</span></div>
       <div class="thumb" onclick="pilih(1)"><img src="assets/images/matic/beat/beat-cbs-bk.webp"><span>TIPE-CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/beat/beat-cbs-mk.webp"><span>TIPE-CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/beat/beat-dlx-mh.webp"><span>CBS ISS (MK2)</span></div>
+      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/beat/beat-cbs-mh.webp"><span>TIPE-CBS (MJ2)</span></div>
+      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/beat/beat-dlx-bk.webp"><span>CBS ISS (MK2)</span></div>
       <div class="thumb" onclick="pilih(4)"><img src="assets/images/matic/beat/beat-dlx-bw.webp"><span>CBS ISS (MK2)</span></div>
       <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-dlx-bl.webp"><span>DLX ISS (MLY)</span></div>
-      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-iss-bk.webp"><span>DLX ISS (MLY)</span></div>
-      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-iss-ml.webp"><span>DLX ISS (MLY)</span></div>
+      <div class="thumb" onclick="pilih(6)"><img src="assets/images/matic/beat/beat-iss-bk.webp"><span>DLX ISS (MLY)</span></div>
+      <div class="thumb" onclick="pilih(7)"><img src="assets/images/matic/beat/beat-iss-ml.webp"><span>DLX ISS (MLY)</span></div>
     </div>
 
-    <!-- PINDAHAN DARI HIJAU KE KUNING - TEKS BARU -->
     <p class="hint">👆 Geser & klik gambar untuk lihat varian lain</p>
 
-    <!-- ===== TOMBOL DAFTAR HARGA - LIVE ===== -->
     <div class="harga-btn-wrap">
       <button class="harga-btn" onclick="openHarga()">📋 DAFTAR HARGA</button>
     </div>
@@ -158,7 +175,7 @@ function pilih(i){
   scrollTimer=setTimeout(()=>{ isProgrammatic=false; }, 450);
 }
 function geser(d){
-  let n=idx+d; if(n<0)n=0; if(n>5)n=5;
+  let n=idx+d; if(n<0)n=0; if(n>7)n=7;
   pilih(n);
 }
 slider.addEventListener('scroll',()=>{
@@ -178,6 +195,29 @@ function loadPart(file, id){
 }
 loadPart('header.html','header');
 loadPart('footer.html','footer');
+
+// ===== BANNER ATAS A1 + A2 =====
+const bannerAtasSlider=document.getElementById('bannerAtasSlider');
+const bannerAtasDots=document.querySelectorAll('#bannerAtasDots span');
+let bannerAtasIdx=0;
+function pilihBannerAtas(i){
+  bannerAtasIdx=i;
+  bannerAtasSlider.scrollTo({left: bannerAtasSlider.clientWidth*i, behavior:'smooth'});
+  bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===i));
+}
+setInterval(()=>{
+  let n=bannerAtasIdx+1; if(n>1) n=0;
+  pilihBannerAtas(n);
+},4000);
+bannerAtasSlider.addEventListener('scroll',()=>{
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{
+    let n=Math.round(bannerAtasSlider.scrollLeft/bannerAtasSlider.clientWidth);
+    if(n!==bannerAtasIdx){ bannerAtasIdx=n; bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
+  },80);
+});
+
+// ===== BANNER BAWAH B1 + B2 =====
 const bannerBawahSlider=document.getElementById('bannerBawahSlider');
 const bannerBawahDots=document.querySelectorAll('#bannerBawahDots span');
 let bannerBawahIdx=0;
@@ -186,56 +226,4 @@ function pilihBannerBawah(i){
   bannerBawahSlider.scrollTo({left: bannerBawahSlider.clientWidth*i, behavior:'smooth'});
   bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-setInterval(()=>{
-  let n=bannerBawahIdx+1; if(n>1) n=0;
-  pilihBannerBawah(n);
-},4000);
-bannerBawahSlider.addEventListener('scroll',()=>{
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>{
-    let n=Math.round(bannerBawahSlider.scrollLeft/bannerBawahSlider.clientWidth);
-    if(n!==bannerBawahIdx){ bannerBawahIdx=n; bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
-  },80);
-});
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=696229520&single=true&output=csv";
-function openHarga(){
-  document.getElementById('hargaOverlay').classList.add('open');
-  loadHarga();
-}
-function closeHarga(){ document.getElementById('hargaOverlay').classList.remove('open'); }
-async function loadHarga(){
-  const box = document.getElementById('hargaContent');
-  try{
-    const res = await fetch(SHEET_CSV_URL);
-    const text = await res.text();
-    const rows = [];
-    let cur = [], val = '', inQ = false;
-    for(let i=0;i<text.length;i++){
-      const c = text[i];
-      if(c === '"'){ inQ = !inQ; }
-      else if(c === ',' && !inQ){ cur.push(val); val=''; }
-      else if((c === '\n' || c === '\r') && !inQ){ if(val!==''||cur.length){ cur.push(val); rows.push(cur); cur=[]; val=''; } if(c==='\r' && text[i+1]==='\n') i++; }
-      else val += c;
-    }
-    if(val!==''||cur.length){ cur.push(val); rows.push(cur); }
-    let headerIdx = rows.findIndex(r => r.join(' ').toUpperCase().includes('OTR'));
-    if(headerIdx === -1) headerIdx = 0;
-    const dataRows = rows.slice(headerIdx+1).filter(r => r.join('').trim() !== '' && r[0] && r[0].trim() !== '' && !r[0].toUpperCase().includes('TYPE'));
-    let html = '<div class="harga-table-wrap"><table class="harga-table"><tr>';
-    const heads = ['VARIAN','OTR','CUKUP BAYAR','12x','18x','24x','30x','36x'];
-    heads.forEach(h => html += `<th>${h}</th>`);
-    html += '</tr>';
-    dataRows.forEach(r => {
-      html += '<tr>';
-      for(let i=0;i<8;i++){ html += `<td>${(r[i]||'').trim()}</td>`; }
-      html += '</tr>';
-    });
-    html += '</table></div>';
-    box.innerHTML = html;
-  }catch(e){
-    box.innerHTML = '<div class="harga-loading">Gagal memuat harga. Coba refresh / cek koneksi.</div>';
-  }
-}
-</script>
-</body>
-</html>
+set
