@@ -6,47 +6,44 @@
 <title>Honda BeAT - NSS Kapuas</title>
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
 <style>
-  #header{position:sticky;top:0;z-index:999}
   *{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0}
+  #header{position:sticky;top:0;z-index:999;background:#111;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);border-bottom:3px solid #e60012}
+  #footer{background:#111;color:#ccc;text-align:center;padding:18px 12px;font-size:12px;line-height:1.6;margin-top:20px}
+  #footer b{color:#fff}
   .wrap{max-width:600px;margin:0 auto;padding:16px}
   .slider-wrap{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1)}
-  .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x}
   .slider::-webkit-scrollbar{display:none}
   .slide{min-width:100%;scroll-snap-align:center;padding:16px;text-align:center}
-  .slide img{width:100%;display:block;margin:0 auto;border-radius:10px;object-fit:contain}
-  .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .slide img{width:100%;display:block;margin:0 auto;border-radius:10px;object-fit:contain;pointer-events:none}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
   .nav.prev{left:10px} .nav.next{right:10px}
   .hint{text-align:center;font-size:13px;color:#666;margin:12px 0 8px;font-weight:600}
-  .thumbs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:6px;justify-content:flex-start;scroll-behavior:smooth}
+  .thumbs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:6px;justify-content:flex-start;scroll-behavior:smooth;touch-action:pan-x}
   .thumbs::-webkit-scrollbar{display:none}
-  .thumb{min-width:20%;max-width:20%;background:#fff;border-radius:8px;padding:4px;text-align:center;border:2px solid #ddd;cursor:pointer;flex-shrink:0;transition:border-color .25s ease, transform .25s ease}
-  .thumb.active{border-color:#e60012;transform:scale(1.03)}
-  .thumb img{width:100%;border-radius:4px}
+  .thumb{min-width:20%;max-width:20%;background:#fff;border-radius:8px;padding:4px;text-align:center;border:2px solid #ddd;cursor:pointer;flex-shrink:0}
+  .thumb.active{border-color:#e60012}
+  .thumb img{width:100%;border-radius:4px;pointer-events:none}
   .thumb span{font-size:9px;display:block;margin-top:2px;line-height:1.2}
   .wa{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;margin-top:16px}
   .judul{ text-align:center; padding:16px 0 0; }
   .judul b{font-size:22px}
   .judul span{font-size:12px;color:#888}
-
-  /* ===== BANNER ATAS JADI SLIDER ===== */
   .banner-atas{max-width:600px;margin:12px auto 0;padding:0 16px}
   .banner-atas-wrap{position:relative;border-radius:14px;overflow:hidden}
-  .banner-atas-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .banner-atas-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x}
   .banner-atas-slider::-webkit-scrollbar{display:none}
   .banner-atas-slide{min-width:100%;scroll-snap-align:center}
-  .banner-atas-slide img{width:100%;display:block}
+  .banner-atas-slide img{width:100%;display:block;pointer-events:none}
   .banner-dots{text-align:center;margin-top:8px}
   .banner-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
   .banner-dots span.active{background:#e60012}
-
   .banner-bawah{max-width:600px;margin:0 auto;padding:0 16px 16px}
   .banner-bawah-wrap{position:relative;border-radius:14px;overflow:hidden}
-  .banner-bawah-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .banner-bawah-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x}
   .banner-bawah-slider::-webkit-scrollbar{display:none}
   .banner-bawah-slide{min-width:100%;scroll-snap-align:center}
-  .banner-bawah-slide img{width:100%;display:block}
-
-  /* ===== DAFTAR HARGA LIVE ===== */
+  .banner-bawah-slide img{width:100%;display:block;pointer-events:none}
   .harga-btn-wrap{ text-align:center; margin:16px 0; }
   .harga-btn{ background:#E4002B; color:#fff !important; border:none; padding:14px 28px; font-size:16px; font-weight:800; border-radius:12px; cursor:pointer; width:100%; max-width:420px; box-shadow:0 4px 12px rgba(228,0,43,.3); }
   .harga-btn:active{ transform:scale(.97); }
@@ -75,9 +72,24 @@
 </head>
 <body>
 
-<div id="header"></div>
+<!-- HEADER LANGSUNG DITEMPEL, GAK PAKE FETCH LAGI -->
+<header id="header">
+  <div style="max-width:600px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <a href="index.html" style="text-decoration:none;color:#fff;line-height:1">
+      <div style="font-size:17px;font-weight:900;letter-spacing:.5px">NSS <span style="color:#e60012">KAPUAS</span></div>
+      <div style="font-size:9px;color:#aaa;letter-spacing:2px">Dealer Resmi sepeda motor Honda</div>
+    </a>
+    <div style="display:flex;align-items:center;gap:14px;font-size:13px">
+      <a href="index.html" style="color:#ddd;text-decoration:none">Beranda</a>
+      <a href="katalog.html" style="color:#ddd;text-decoration:none">Katalog</a>
+      <a href="promo.html" style="color:#ddd;text-decoration:none">Promo</a>
+      <a href="index.html" style="display:flex;align-items:center">
+        <img src="assets/images/logo1.webp" alt="NSS KAPUAS" style="height:38px;width:auto;display:block;border-radius:6px">
+      </a>
+    </div>
+  </div>
+</header>
 
-  <!-- BANNER ATAS - UDAH JADI SLIDER A1 + A2 -->
   <div class="banner-atas">
     <div class="banner-atas-wrap">
       <div class="banner-atas-slider" id="bannerAtasSlider">
@@ -153,26 +165,37 @@
   </div>
 </div>
 
-<div id="footer"></div>
+<!-- FOOTER LANGSUNG DITEMPEL JUGA -->
+<footer id="footer">
+  <b>NSS KAPUAS</b><br>
+  Dealer Resmi Sepeda Motor Honda - Kapuas<br>
+  © 2026 NSS Kapuas. All rights reserved.
+</footer>
 
 <script>
 const slider=document.getElementById('slider');
 const thumbs=document.querySelectorAll('.thumb');
 let idx=0;
 let isProgrammatic=false;
-let scrollTimer=null;
+let timerMain=null;
+let timerAtas=null;
+let timerBawah=null;
+
 function setActive(i){
-  if(i===idx) return;
   idx=i;
   thumbs.forEach((t,j)=>t.classList.toggle('active',j===i));
-  thumbs[i].scrollIntoView({behavior:'smooth', inline:'nearest', block:'nearest'});
+  // cuma geser thumbnailnya aja, jangan scroll halaman
+  const th=thumbs[i];
+  const wrap=document.getElementById('thumbs');
+  wrap.scrollTo({left: th.offsetLeft - wrap.clientWidth/2 + th.clientWidth/2, behavior:'smooth'});
 }
 function pilih(i){
+  if(i<0) i=0; if(i>7) i=7;
   setActive(i);
   isProgrammatic=true;
   slider.scrollTo({left: slider.clientWidth*i, behavior:'smooth'});
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>{ isProgrammatic=false; }, 450);
+  clearTimeout(timerMain);
+  timerMain=setTimeout(()=>{ isProgrammatic=false; }, 450);
 }
 function geser(d){
   let n=idx+d; if(n<0)n=0; if(n>7)n=7;
@@ -180,21 +203,12 @@ function geser(d){
 }
 slider.addEventListener('scroll',()=>{
   if(isProgrammatic) return;
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>{
+  clearTimeout(timerMain);
+  timerMain=setTimeout(()=>{
     let n=Math.round(slider.scrollLeft/slider.clientWidth);
     if(n!==idx) setActive(n);
   }, 80);
 });
-function loadPart(file, id){
-  fetch(file).then(r=>{
-    if(!r.ok) throw new Error('File '+file+' tidak ketemu');
-    return r.text();
-  }).then(h=>{ document.getElementById(id).innerHTML=h; })
-  .catch(e=>{ console.log(e.message); document.getElementById(id).style.display='none'; });
-}
-loadPart('header.html','header');
-loadPart('footer.html','footer');
 
 // ===== BANNER ATAS A1 + A2 =====
 const bannerAtasSlider=document.getElementById('bannerAtasSlider');
@@ -210,8 +224,8 @@ setInterval(()=>{
   pilihBannerAtas(n);
 },4000);
 bannerAtasSlider.addEventListener('scroll',()=>{
-  clearTimeout(scrollTimer);
-  scrollTimer=setTimeout(()=>{
+  clearTimeout(timerAtas);
+  timerAtas=setTimeout(()=>{
     let n=Math.round(bannerAtasSlider.scrollLeft/bannerAtasSlider.clientWidth);
     if(n!==bannerAtasIdx){ bannerAtasIdx=n; bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
   },80);
@@ -226,4 +240,57 @@ function pilihBannerBawah(i){
   bannerBawahSlider.scrollTo({left: bannerBawahSlider.clientWidth*i, behavior:'smooth'});
   bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-set
+setInterval(()=>{
+  let n=bannerBawahIdx+1; if(n>1) n=0;
+  pilihBannerBawah(n);
+},4000);
+bannerBawahSlider.addEventListener('scroll',()=>{
+  clearTimeout(timerBawah);
+  timerBawah=setTimeout(()=>{
+    let n=Math.round(bannerBawahSlider.scrollLeft/bannerBawahSlider.clientWidth);
+    if(n!==bannerBawahIdx){ bannerBawahIdx=n; bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
+  },80);
+});
+
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=696229520&single=true&output=csv";
+function openHarga(){
+  document.getElementById('hargaOverlay').classList.add('open');
+  loadHarga();
+}
+function closeHarga(){ document.getElementById('hargaOverlay').classList.remove('open'); }
+async function loadHarga(){
+  const box = document.getElementById('hargaContent');
+  try{
+    const res = await fetch(SHEET_CSV_URL);
+    const text = await res.text();
+    const rows = [];
+    let cur = [], val = '', inQ = false;
+    for(let i=0;i<text.length;i++){
+      const c = text[i];
+      if(c === '"'){ inQ = !inQ; }
+      else if(c === ',' && !inQ){ cur.push(val); val=''; }
+      else if((c === '\n' || c === '\r') && !inQ){ if(val!==''||cur.length){ cur.push(val); rows.push(cur); cur=[]; val=''; } if(c==='\r' && text[i+1]==='\n') i++; }
+      else val += c;
+    }
+    if(val!==''||cur.length){ cur.push(val); rows.push(cur); }
+    let headerIdx = rows.findIndex(r => r.join(' ').toUpperCase().includes('OTR'));
+    if(headerIdx === -1) headerIdx = 0;
+    const dataRows = rows.slice(headerIdx+1).filter(r => r.join('').trim() !== '' && r[0] && r[0].trim() !== '' && !r[0].toUpperCase().includes('TYPE'));
+    let html = '<div class="harga-table-wrap"><table class="harga-table"><tr>';
+    const heads = ['VARIAN','OTR','CUKUP BAYAR','12x','18x','24x','30x','36x'];
+    heads.forEach(h => html += `<th>${h}</th>`);
+    html += '</tr>';
+    dataRows.forEach(r => {
+      html += '<tr>';
+      for(let i=0;i<8;i++){ html += `<td>${(r[i]||'').trim()}</td>`; }
+      html += '</tr>';
+    });
+    html += '</table></div>';
+    box.innerHTML = html;
+  }catch(e){
+    box.innerHTML = '<div class="harga-loading">Gagal memuat harga. Coba refresh / cek koneksi.</div>';
+  }
+}
+</script>
+</body>
+</html>
