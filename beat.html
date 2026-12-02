@@ -6,23 +6,22 @@
 <title>Honda BeAT - NSS Kapuas</title>
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
 <style>
-  *{box-sizing:border-box} html,body{overflow-x:hidden;overflow-y:auto} body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0}
   #header{position:sticky;top:0;z-index:999}
-  #footer{margin-top:20px}
+  *{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0}
   .wrap{max-width:600px;margin:0 auto;padding:16px}
   .slider-wrap{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1)}
-  .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
   .slider::-webkit-scrollbar{display:none}
   .slide{min-width:100%;scroll-snap-align:center;padding:16px;text-align:center}
-  .slide img{width:100%;display:block;margin:0 auto;border-radius:10px;object-fit:contain;pointer-events:none}
-  .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+  .slide img{width:100%;display:block;margin:0 auto;border-radius:10px;object-fit:contain}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:18px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .nav.prev{left:10px} .nav.next{right:10px}
   .hint{text-align:center;font-size:13px;color:#666;margin:12px 0 8px;font-weight:600}
-  .thumbs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:6px;justify-content:flex-start;scroll-behavior:smooth;touch-action:pan-y}
+  .thumbs{display:flex;gap:6px;margin:10px 0;overflow-x:auto;padding-bottom:6px;justify-content:flex-start;scroll-behavior:smooth}
   .thumbs::-webkit-scrollbar{display:none}
-  .thumb{min-width:20%;max-width:20%;background:#fff;border-radius:8px;padding:4px;text-align:center;border:2px solid #ddd;cursor:pointer;flex-shrink:0}
-  .thumb.active{border-color:#e60012}
-  .thumb img{width:100%;border-radius:4px;pointer-events:none}
+  .thumb{min-width:20%;max-width:20%;background:#fff;border-radius:8px;padding:4px;text-align:center;border:2px solid #ddd;cursor:pointer;flex-shrink:0;transition:border-color .25s ease, transform .25s ease}
+  .thumb.active{border-color:#e60012;transform:scale(1.03)}
+  .thumb img{width:100%;border-radius:4px}
   .thumb span{font-size:9px;display:block;margin-top:2px;line-height:1.2}
   .wa{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;margin-top:16px}
   .judul{ text-align:center; padding:16px 0 0; }
@@ -30,19 +29,21 @@
   .judul span{font-size:12px;color:#888}
   .banner-atas{max-width:600px;margin:12px auto 0;padding:0 16px}
   .banner-atas-wrap{position:relative;border-radius:14px;overflow:hidden}
-  .banner-atas-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .banner-atas-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
   .banner-atas-slider::-webkit-scrollbar{display:none}
   .banner-atas-slide{min-width:100%;scroll-snap-align:center}
-  .banner-atas-slide img{width:100%;display:block;pointer-events:none}
+  .banner-atas-slide img{width:100%;display:block;border-radius:14px}
+  .banner-bawah{max-width:600px;margin:0 auto;padding:0 16px 16px}
+  .banner-bawah-wrap{position:relative;border-radius:14px;overflow:hidden}
+  .banner-bawah-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .banner-bawah-slider::-webkit-scrollbar{display:none}
+  .banner-bawah-slide{min-width:100%;scroll-snap-align:center}
+  .banner-bawah-slide img{width:100%;display:block}
   .banner-dots{text-align:center;margin-top:8px}
   .banner-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
   .banner-dots span.active{background:#e60012}
-  .banner-bawah{max-width:600px;margin:0 auto;padding:0 16px 16px}
-  .banner-bawah-wrap{position:relative;border-radius:14px;overflow:hidden}
-  .banner-bawah-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-  .banner-bawah-slider::-webkit-scrollbar{display:none}
-  .banner-bawah-slide{min-width:100%;scroll-snap-align:center}
-  .banner-bawah-slide img{width:100%;display:block;pointer-events:none}
+
+  /* ===== DAFTAR HARGA LIVE ===== */
   .harga-btn-wrap{ text-align:center; margin:16px 0; }
   .harga-btn{ background:#E4002B; color:#fff !important; border:none; padding:14px 28px; font-size:16px; font-weight:800; border-radius:12px; cursor:pointer; width:100%; max-width:420px; box-shadow:0 4px 12px rgba(228,0,43,.3); }
   .harga-btn:active{ transform:scale(.97); }
@@ -95,8 +96,8 @@
         <div class="slide"><img src="assets/images/matic/beat/beat-cbs-bk.webp"></div>
         <div class="slide"><img src="assets/images/matic/beat/beat-cbs-mh.webp"></div>
         <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bk.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bw.webp"></div>
         <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bl.webp"></div>
+        <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bw.webp"></div>
         <div class="slide"><img src="assets/images/matic/beat/beat-iss-bk.webp"></div>
         <div class="slide"><img src="assets/images/matic/beat/beat-iss-ml.webp"></div>
       </div>
@@ -105,23 +106,25 @@
     </div>
 
     <div class="thumbs" id="thumbs">
-      <div class="thumb active" onclick="pilih(0)"><img src="assets/images/matic/beat/beat-cbs-bh.webp"><span>TIPE-CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(1)"><img src="assets/images/matic/beat/beat-cbs-bk.webp"><span>TIPE-CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/beat/beat-cbs-mh.webp"><span>TIPE-CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/beat/beat-dlx-bk.webp"><span>CBS ISS (MK2)</span></div>
-      <div class="thumb" onclick="pilih(4)"><img src="assets/images/matic/beat/beat-dlx-bw.webp"><span>CBS ISS (MK2)</span></div>
-      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-dlx-bl.webp"><span>DLX ISS (MLY)</span></div>
-      <div class="thumb" onclick="pilih(6)"><img src="assets/images/matic/beat/beat-iss-bk.webp"><span>DLX ISS (MLY)</span></div>
-      <div class="thumb" onclick="pilih(7)"><img src="assets/images/matic/beat/beat-iss-ml.webp"><span>DLX ISS (MLY)</span></div>
+      <div class="thumb active" onclick="pilih(0)"><img src="assets/images/matic/beat/beat-cbs-bh.webp"><span>CBS (MJ2)</span></div>
+      <div class="thumb" onclick="pilih(1)"><img src="assets/images/matic/beat/beat-cbs-bk.webp"><span>CBS (MJ2)</span></div>
+      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/beat/beat-cbs-mh.webp"><span>CBS (MJ2)</span></div>
+      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/beat/beat-dlx-bk.webp"><span>DLX (MLY)</span></div>
+      <div class="thumb" onclick="pilih(4)"><img src="assets/images/matic/beat/beat-dlx-bl.webp"><span>DLX (MLY)</span></div>
+      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-dlx-bw.webp"><span>DLX (MLY)</span></div>
+      <div class="thumb" onclick="pilih(6)"><img src="assets/images/matic/beat/beat-iss-bk.webp"><span>CBS ISS (MK2)</span></div>
+      <div class="thumb" onclick="pilih(7)"><img src="assets/images/matic/beat/beat-iss-ml.webp"><span>CBS ISS (MK2)</span></div>
     </div>
 
+    <!-- PINDAHAN DARI HIJAU KE KUNING - TEKS BARU -->
     <p class="hint">👆 Geser & klik gambar untuk lihat varian lain</p>
 
+    <!-- ===== TOMBOL DAFTAR HARGA - LIVE ===== -->
     <div class="harga-btn-wrap">
       <button class="harga-btn" onclick="openHarga()">📋 DAFTAR HARGA</button>
     </div>
 
-    <a class="wa" href="https://wa.me/628112833922?text=Halo,%20saya%20mau%20tanya%20Honda%20Genio">💬 info harga via Whatsapp</a>
+    <a class="wa" href="https://wa.me/628112833922?text=Halo,%20saya%20mau%20tanya%20Honda%20BeAT">💬 info harga via Whatsapp</a>
   </div>
 
   <div class="banner-bawah">
@@ -139,7 +142,7 @@
 
 <div class="harga-overlay" id="hargaOverlay" onclick="if(event.target===this) closeHarga()">
   <div class="harga-box">
-    <h3>DAFTAR HARGA GENIO</h3>
+    <h3>DAFTAR HARGA BEAT</h3>
     <p class="sub">OTR Area Kapuas • Uang muka / DP Sudah Termasuk Subsidi</p>
     <p class="harga-hint">👉 Geser tabel ke samping untuk lihat tenor angsuran</p>
     <div id="hargaContent"><div class="harga-loading">Memuat harga...</div></div>
@@ -159,14 +162,12 @@ let timerMain=null;
 let timerAtas=null;
 let timerBawah=null;
 function setActive(i){
+  if(i===idx) return;
   idx=i;
   thumbs.forEach((t,j)=>t.classList.toggle('active',j===i));
-  const th=thumbs[i];
-  const wrap=document.getElementById('thumbs');
-  wrap.scrollTo({left: th.offsetLeft - wrap.clientWidth/2 + th.clientWidth/2, behavior:'smooth'});
+  thumbs[i].scrollIntoView({behavior:'smooth', inline:'nearest', block:'nearest'});
 }
 function pilih(i){
-  if(i<0) i=0; if(i>7) i=7;
   setActive(i);
   isProgrammatic=true;
   slider.scrollTo({left: slider.clientWidth*i, behavior:'smooth'});
@@ -185,18 +186,15 @@ slider.addEventListener('scroll',()=>{
     if(n!==idx) setActive(n);
   }, 80);
 });
-
-// ===== PANGGIL HEADER & FOOTER YANG UDAH ADA =====
 function loadPart(file, id){
   fetch(file).then(r=>{
     if(!r.ok) throw new Error('File '+file+' tidak ketemu');
     return r.text();
   }).then(h=>{ document.getElementById(id).innerHTML=h; })
-  .catch(e=>{ console.log(e.message); });
+  .catch(e=>{ console.log(e.message); document.getElementById(id).style.display='none'; });
 }
 loadPart('header.html','header');
 loadPart('footer.html','footer');
-
 const bannerAtasSlider=document.getElementById('bannerAtasSlider');
 const bannerAtasDots=document.querySelectorAll('#bannerAtasDots span');
 let bannerAtasIdx=0;
@@ -205,7 +203,10 @@ function pilihBannerAtas(i){
   bannerAtasSlider.scrollTo({left: bannerAtasSlider.clientWidth*i, behavior:'smooth'});
   bannerAtasDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-setInterval(()=>{ let n=bannerAtasIdx+1; if(n>1) n=0; pilihBannerAtas(n); },4000);
+setInterval(()=>{
+  let n=bannerAtasIdx+1; if(n>1) n=0;
+  pilihBannerAtas(n);
+},4000);
 bannerAtasSlider.addEventListener('scroll',()=>{
   clearTimeout(timerAtas);
   timerAtas=setTimeout(()=>{
@@ -221,7 +222,10 @@ function pilihBannerBawah(i){
   bannerBawahSlider.scrollTo({left: bannerBawahSlider.clientWidth*i, behavior:'smooth'});
   bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
-setInterval(()=>{ let n=bannerBawahIdx+1; if(n>1) n=0; pilihBannerBawah(n); },4000);
+setInterval(()=>{
+  let n=bannerBawahIdx+1; if(n>1) n=0;
+  pilihBannerBawah(n);
+},4000);
 bannerBawahSlider.addEventListener('scroll',()=>{
   clearTimeout(timerBawah);
   timerBawah=setTimeout(()=>{
@@ -230,7 +234,10 @@ bannerBawahSlider.addEventListener('scroll',()=>{
   },80);
 });
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=696229520&single=true&output=csv";
-function openHarga(){ document.getElementById('hargaOverlay').classList.add('open'); loadHarga(); }
+function openHarga(){
+  document.getElementById('hargaOverlay').classList.add('open');
+  loadHarga();
+}
 function closeHarga(){ document.getElementById('hargaOverlay').classList.remove('open'); }
 async function loadHarga(){
   const box = document.getElementById('hargaContent');
