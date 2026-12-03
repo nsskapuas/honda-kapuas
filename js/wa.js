@@ -12,5 +12,3 @@ document.querySelectorAll('.tombol-wa').forEach(btn => {
   const pesan = btn.getAttribute('data-pesan') || PESAN_DEFAULT;
   btn.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
 });
-
-Mau pake ini
