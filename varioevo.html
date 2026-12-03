@@ -93,33 +93,33 @@
     </div>
   </div>
 
-  <div class="judul"><b>HONDA BeAT</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
+  <div class="judul"><b>VARIO EVO</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
 
   <div class="wrap">
     <div class="slider-wrap">
       <div class="slider" id="slider">
-        <div class="slide"><img src="assets/images/matic/beat/beat-cbs-bh.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-cbs-bk.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-cbs-mh.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bk.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bl.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-dlx-bw.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-iss-bk.webp"></div>
-        <div class="slide"><img src="assets/images/matic/beat/beat-iss-ml.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-abs-bk.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-abs-pu.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-abs-rd.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-abs-wh.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-cbs-bl.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-cbs-gl.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-cbs-mp.webp"></div>
+        <div class="slide"><img src="assets/images/matic/varioevo/evo-cbs-rd.webp"></div>
       </div>
       <button class="nav prev" onclick="geser(-1)">‹</button>
       <button class="nav next" onclick="geser(1)">›</button>
     </div>
 
     <div class="thumbs" id="thumbs">
-      <div class="thumb active" onclick="pilih(0)"><img src="assets/images/matic/beat/beat-cbs-bh.webp"><span>CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(1)"><img src="assets/images/matic/beat/beat-cbs-bk.webp"><span>CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/beat/beat-cbs-mh.webp"><span>CBS (MJ2)</span></div>
-      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/beat/beat-dlx-bk.webp"><span>DLX (MLY)</span></div>
-      <div class="thumb" onclick="pilih(4)"><img src="assets/images/matic/beat/beat-dlx-bl.webp"><span>DLX (MLY)</span></div>
-      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/beat/beat-dlx-bw.webp"><span>DLX (MLY)</span></div>
-      <div class="thumb" onclick="pilih(6)"><img src="assets/images/matic/beat/beat-iss-bk.webp"><span>CBS ISS (MK2)</span></div>
-      <div class="thumb" onclick="pilih(7)"><img src="assets/images/matic/beat/beat-iss-ml.webp"><span>CBS ISS (MK2)</span></div>
+      <div class="thumb active" onclick="pilih(0)"><img src="assets/images/matic/varioevo/evo-abs-bk.webp"><span>ABS (MZ0)</span></div>
+      <div class="thumb" onclick="pilih(1)"><img src="assets/images/matic/varioevo/evo-abs-pu.webp"><span>ABS (MZ0)</span></div>
+      <div class="thumb" onclick="pilih(2)"><img src="assets/images/matic/varioevo/evo-abs-rd.webp"><span>ABS (MZ0)</span></div>
+      <div class="thumb" onclick="pilih(3)"><img src="assets/images/matic/varioevo/evo-abs-wh.webp"><span>ABS (MZ0)</span></div>
+      <div class="thumb" onclick="pilih(4)"><img src="assets/images/matic/varioevo/evo-cbs-bl.webp"><span>CBS (MYA)</span></div>
+      <div class="thumb" onclick="pilih(5)"><img src="assets/images/matic/varioevo/evo-cbs-gl.webp"><span>CBS NITRO (MY0)</span></div>
+      <div class="thumb" onclick="pilih(6)"><img src="assets/images/matic/varioevo/evo-cbs-mp.webp"><span>CBS (MYA)</span></div>
+      <div class="thumb" onclick="pilih(7)"><img src="assets/images/matic/varioevo/evo-cbs-rd.webp"><span>CBS NITRO (MY0)</span></div>
     </div>
 
     <!-- PINDAHAN DARI HIJAU KE KUNING - TEKS BARU -->
@@ -239,7 +239,7 @@ bannerBawahSlider.addEventListener('scroll',()=>{
     if(n!==bannerBawahIdx){ bannerBawahIdx=n; bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
   },80);
 });
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=507449784&single=true&output=csv";
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=755040980&single=true&output=csv";
 function openHarga(){
   document.getElementById('hargaOverlay').classList.add('open');
   loadHarga();
