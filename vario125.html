@@ -49,6 +49,17 @@
   .banner-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
   .banner-dots span.active{background:#e60012}
 
+  /* ===== BOX VIDEO 1:1 - DI BAWAH JUDUL ===== */
+  .video-box-wrap{max-width:600px;margin:12px auto 0;padding:0 16px}
+  .video-box{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 4px 16px rgba(0,0,0,.1);aspect-ratio:1/1}
+  .video-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;width:100%;height:100%}
+  .video-slider::-webkit-scrollbar{display:none}
+  .video-slide{min-width:100%;height:100%;scroll-snap-align:center;position:relative;background:#000}
+  .video-slide video{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;background:#000}
+  .video-dots{position:absolute;left:0;right:0;bottom:10px;text-align:center;z-index:2}
+  .video-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);margin:0 3px;cursor:pointer}
+  .video-dots span.active{background:#e60012}
+
   /* ===== DAFTAR HARGA LIVE ===== */
   .harga-btn-wrap{ text-align:center; margin:16px 0; }
   .harga-btn{ background:#E4002B; color:#fff !important; border:none; padding:14px 28px; font-size:16px; font-weight:800; border-radius:12px; cursor:pointer; width:100%; max-width:420px; box-shadow:0 4px 12px rgba(228,0,43,.3); }
@@ -94,6 +105,24 @@
   </div>
 
   <div class="judul"><b>VARIO EVO</b><br><span>DEALER HONDA NSS KAPUAS</span></div>
+
+  <!-- ===== BOX VIDEO 1:1 - POSISI OREN ===== -->
+  <div class="video-box-wrap">
+    <div class="video-box">
+      <div class="video-slider" id="videoSlider">
+        <div class="video-slide">
+          <video autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" src="assets/images/matic/vario125/vr360.mp4"></video>
+        </div>
+        <div class="video-slide">
+          <video autoplay muted loop playsinline preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" data-src="assets/images/matic/vario125/vr360street.mp4"></video>
+        </div>
+      </div>
+      <div class="video-dots" id="videoDots">
+        <span class="active" onclick="pilihVideo(0)"></span>
+        <span onclick="pilihVideo(1)"></span>
+      </div>
+    </div>
+  </div>
 
   <div class="wrap">
     <div class="slider-wrap">
@@ -239,6 +268,46 @@ bannerBawahSlider.addEventListener('scroll',()=>{
     if(n!==bannerBawahIdx){ bannerBawahIdx=n; bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
   },80);
 });
+
+// ===== VIDEO SLIDER 1:1 - AUTOSLIDE + LAZY LOAD =====
+const videoSlider=document.getElementById('videoSlider');
+const videoDots=document.querySelectorAll('#videoDots span');
+const videoEls=videoSlider.querySelectorAll('video');
+let videoIdx=0;
+let videoTimer=null;
+function loadVideo(i){
+  const v=videoEls[i];
+  if(v.dataset.src && !v.src){
+    v.src=v.dataset.src;
+    v.load();
+  }
+  v.play().catch(()=>{});
+}
+function pilihVideo(i){
+  videoIdx=i;
+  loadVideo(i);
+  videoSlider.scrollTo({left: videoSlider.clientWidth*i, behavior:'smooth'});
+  videoDots.forEach((d,j)=>d.classList.toggle('active',j===i));
+  resetVideoAuto();
+}
+function resetVideoAuto(){
+  clearInterval(videoTimer);
+  videoTimer=setInterval(()=>{
+    let n=videoIdx+1; if(n>1) n=0;
+    pilihVideo(n);
+  },5000);
+}
+videoSlider.addEventListener('scroll',()=>{
+  clearTimeout(videoTimer);
+  videoTimer=setTimeout(()=>{
+    let n=Math.round(videoSlider.scrollLeft/videoSlider.clientWidth);
+    if(n!==videoIdx){ videoIdx=n; loadVideo(n); videoDots.forEach((d,j)=>d.classList.toggle('active',j===n)); }
+    resetVideoAuto();
+  },100);
+});
+loadVideo(0);
+resetVideoAuto();
+
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrccPk1DQlgQQ2SatupXlLG43P8PLKT0B2RO0NPZZR5__59lH1Lf4RZhFi-_EB43erUhoyiOSG6o4s/pub?gid=755040980&single=true&output=csv";
 function openHarga(){
   document.getElementById('hargaOverlay').classList.add('open');
