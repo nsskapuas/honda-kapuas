@@ -295,7 +295,7 @@ function resetVideoAuto(){
   videoTimer=setInterval(()=>{
     let n=videoIdx+1; if(n>1) n=0;
     pilihVideo(n);
-  },5000);
+  },9000);
 }
 videoSlider.addEventListener('scroll',()=>{
   clearTimeout(videoTimer);
