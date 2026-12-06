@@ -1,1 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSS Kapuas - Dealer Motor Honda kapuas</title>
+<meta name="description" content="Dealer Motor Honda NSS Kapuas. Promo DP Mulai 500 Ribu, Honda Resmi, Bergaransi, Cicilan Mudah, Free Helm & Service.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:#f2f2f2;padding:16px 12px 90px}
+  .phone{max-width:480px;margin:auto}
+  .header{background:linear-gradient(90deg,#C1272D,#FF6B00);color:#fff;padding:22px 20px;border-radius:18px 18px 0 0;animation:fadeDown .6s ease}
+  .header h1{font-size:22px;line-height:1.25;margin-top:4px}
+  .card{background:#fff;border-radius:0 0 24px 24px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.1);animation:fadeUp .6s ease}
+  .promo{display:flex;gap:12px;align-items:center;margin-top:18px}
+  .promo-text{flex:1}.promo-text h2{font-size:21px;line-height:1.3}.promo-text h2 span{color:#E8390A}
+  .promo-text ul{list-style:none;margin-top:10px;font-size:14px;line-height:1.9}.promo-text li::before{content:"✅ ";font-size:13px}
+  .promo-img{width:150px}.promo-img img{width:100%;border-radius:12px}
+  .banner{display:block;position:relative;overflow:hidden;border-radius:18px;text-decoration:none;box-shadow:0 8px 20px rgba(193,39,45,.3);animation:fadeUp .6s .1s both;background:#eee}
+  .banner img{width:100%;height:200px;object-fit:cover;display:block}
+  .banner::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
+  @keyframes shine{0%{left:-80%}60%,100%{left:130%}}
+  .banner:active{transform:scale(.98)}
+  .row{display:flex;gap:12px;margin-top:18px}
+  .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(90deg,#C1272D,#FF6B00);color:#fff;font-weight:800;font-size:15px;padding:18px 10px;border-radius:10px;flex:1;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .2s;box-shadow:0 4px 12px rgba(255,107,0,.35)}
+  .btn.full{width:100%;margin-top:12px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:scale(.96)}
+  .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .5s}
+  .btn:hover::after{left:130%}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:ripple .6s linear;pointer-events:none}
+  @keyframes ripple{to{transform:scale(4);opacity:0}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+  .maps{background:#fff;margin-top:18px;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .maps h3{font-size:20px;margin-bottom:14px}.maps iframe{width:100%;height:210px;border:0;border-radius:12px}.maps .btn{margin-top:14px}
+  .footer{text-align:center;font-size:12px;color:#888;line-height:1.6;margin-top:20px}
+  .wa{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;padding:10px 14px 10px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:99}
+  .wa span{background:#fff;color:#25D366;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px}
+  .wa:active{transform:scale(.95)}
 
+  /* ===== POPUP MODAL - CUMA FOTO + X ===== */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+  .modal-overlay.show{display:flex}
+  .modal-box{position:relative;background:#fff;width:100%;max-width:430px;border-radius:20px;overflow:visible;animation:fadeUp .35s ease;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .modal-box a{display:block}
+  .modal-box img{width:100%;display:block;border-radius:20px}
+  /* X - POJOK KANAN BAWAH */
+  .modal-close{position:absolute;right:10px;bottom:-18px;width:42px;height:42px;border:0;border-radius:50% 50% 50% 0;background:#111;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .modal-close:active{transform:scale(.92)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div id="header"></div>
+  <div class="card">
+    <a class="banner tombol-wa" href="#" target="_blank" data-pesan="Halo NSS Kapuas, saya lihat banner promo, boleh info lengkapnya?">
+      <img src="assets/images/home/a0.webp" alt="Promo NSS Kapuas">
+    </a>
+    <div class="promo">
+      <div class="promo-text">
+        <h2>NUSANTARA SAKTI KAPUAS<br></h2>
+        <h7>Dealer resmi sepeda motor Honda</h7>
+        <h2><span>DP Mulai 1,5jt </span></h2>
+        <ul><li>Honda Resmi</li><li>Bergaransi</li><li>Cicilan Mudah</li><li>Free Helm & Service</li></ul>
+      </div>
+      <div class="promo-img"><img src="beat.jpg" alt="Honda Beat Merah"></div>
+    </div>
+    <div class="row">
+      <a class="btn" href="matic.html">MATIC HONDA</a>
+      <a class="btn" href="e-matic.html">E- MATIC</a>
+    </div>
+    <a class="btn full" href="register-bahunda.html">REGISTER BAHUNDA</a>
+    <a class="btn full" href="loker.html">INFORMASI LOKER</a>
+  </div>
+  <div class="maps">
+    <h3>📍 Lokasi Dealer NSS Kapuas</h3>
+    <iframe src="https://www.google.com/maps?q=NSS%20Kapuas%20Palangkaraya&output=embed" loading="lazy"></iframe>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=NSS+Kapuas+Palangkaraya" target="_blank">📍 Buka di Google Maps - Petunjuk Arah</a>
+  </div>
+  <div id="footer"></div>
+</div>
+
+<!-- ===== POPUP - CUMA FOTO + X ===== -->
+<div class="modal-overlay" id="popupModal">
+  <div class="modal-box">
+    <a class="tombol-wa" href="#" target="_blank" data-pesan="Halo NSS Kapuas, saya lihat popup promo, boleh info lengkapnya?">
+      <img src="assets/images/home/a0.webp" alt="Promo NSS Kapuas">
+    </a>
+    <button class="modal-close" id="closeModal" aria-label="Tutup">✕</button>
+  </div>
+</div>
+
+<script src="wa.js"></script>
+<script>
+  fetch('header.html').then(r=>r.text()).then(h=>{document.getElementById('header').innerHTML=h; if(window.pasangWA) pasangWA();});
+  fetch('footer.html').then(r=>r.text()).then(f=>{document.getElementById('footer').innerHTML=f; if(window.pasangWA) pasangWA();});
+
+  document.querySelectorAll('.btn, .banner').forEach(btn=>{
+    btn.addEventListener('click',function(e){
+      const r=document.createElement('span');
+      const rect=this.getBoundingClientRect();
+      const size=Math.max(rect.width,rect.height);
+      r.className='ripple'; r.style.width=r.style.height=size+'px';
+      r.style.left=(e.clientX-rect.left-size/2)+'px'; r.style.top=(e.clientY-rect.top-size/2)+'px';
+      this.appendChild(r); setTimeout(()=>r.remove(),600);
+    });
+  });
+
+  const modal = document.getElementById('popupModal');
+  const closeBtn = document.getElementById('closeModal');
+  window.addEventListener('load', ()=>{
+    setTimeout(()=>{ modal.classList.add('show'); if(window.pasangWA) pasangWA(); }, 800);
+  });
+  closeBtn.addEventListener('click', ()=> modal.classList.remove('show'));
+  modal.addEventListener('click', (e)=>{
+    if(e.target === modal) modal.classList.remove('show');
+  });
+</script>
+</body>
+</html>
