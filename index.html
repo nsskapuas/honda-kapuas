@@ -52,6 +52,65 @@
   .modal-box img{width:100%;display:block;border-radius:20px}
   .modal-close{position:absolute;right:10px;bottom:-18px;width:42px;height:42px;border:0;border-radius:50% 50% 50% 0;background:#111;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4)}
   .modal-close:active{transform:scale(.92)}
+/* ===== FIX DESKTOP - HP TETAP SAMA ===== */
+@media (min-width: 900px) {
+  body { background: #e8e8e8; }
+  .phone {
+    max-width: 1140px;
+    background: #f2f2f2;
+    box-shadow: 0 0 40px rgba(0,0,0,.15);
+    padding-bottom: 20px;
+  }
+  .header { padding: 26px 32px; }
+  .header h1 { font-size: 28px; }
+
+  .card {
+    margin: 24px 24px 0;
+    padding: 28px;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas:
+      "banner promo"
+      "banner buttons";
+    gap: 24px;
+    align-items: center;
+  }
+  .banner { grid-area: banner; }
+  .banner img { height: 320px; }
+  .promo { grid-area: promo; margin-top: 0; }
+  .promo-text h2 { font-size: 28px; }
+  .promo-text ul { font-size: 16px; }
+  .promo-img { width: 220px; }
+
+  /* Tombol-tombol pindah ke bawah banner */
+  .card .row {
+    grid-area: buttons;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 0;
+  }
+  .card .btn.full {
+    margin-top: 0;
+    grid-column: auto;
+  }
+  /* Biar 4 tombol sejajar: 2 di row + 2 full */
+  .card .row + .btn.full { grid-column: auto; }
+
+  .maps {
+    margin: 24px 24px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .maps h3 { grid-column: 1 / -1; }
+  .maps iframe { height: 280px; }
+
+  .wa { right: 28px; bottom: 28px; }
+}
+
 </style>
 </head>
 <body>
