@@ -140,6 +140,7 @@
     <div class="banner-dots" id="bannerBawahDots">
       <span class="active" onclick="pilihBannerBawah(0)"></span>
       <span onclick="pilihBannerBawah(1)"></span>
+      <span onclick="pilihBannerBawah(2)"></span>
     </div>
   </div>
 
@@ -227,7 +228,7 @@ function pilihBannerBawah(i){
   bannerBawahDots.forEach((d,j)=>d.classList.toggle('active',j===i));
 }
 setInterval(()=>{
-  let n=bannerBawahIdx+1; if(n>1) n=0;
+  let n=bannerBawahIdx+1; if(n>2) n=0;
   pilihBannerBawah(n);
 },4000);
 bannerBawahSlider.addEventListener('scroll',()=>{
