@@ -7,10 +7,8 @@
 <meta name="description" content="Dealer Motor Honda NSS Kapuas. Promo DP Mulai 500 Ribu, Honda Resmi, Bergaransi, Cicilan Mudah, Free Helm & Service.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
-  /* REVISI: body bawah 0 biar gak ada space putih, background bawah ikut hitam */
   body{background:#0f0f0f;padding:0}
   .phone{max-width:480px;margin:auto;background:#f2f2f2}
-  /* HEADER STICKY + FULL */
   .header{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#C1272D,#FF6B00);color:#fff;padding:22px 20px;border-radius:0;animation:fadeDown .6s ease;box-shadow:0 4px 12px rgba(0,0,0,.15)}
   #header{position:sticky;top:0;z-index:50}
   .header{position:static}
@@ -36,17 +34,19 @@
   @keyframes ripple{to{transform:scale(4);opacity:0}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
   @keyframes fadeDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+  /* ===== BOX MAPS + ULASAN JADI SATU ===== */
   .maps{background:#fff;margin:18px 12px 0;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-  .maps h3{font-size:20px;margin-bottom:14px}.maps iframe{width:100%;height:210px;border:0;border-radius:12px}.maps .btn{margin-top:14px}
+  .maps h3{font-size:20px;margin-bottom:14px}
+  .maps iframe{width:100%;height:210px;border:0;border-radius:12px}
+  .maps .btn{margin-top:14px}
+  .maps-reviews{margin-top:18px;border-top:1px solid #eee;padding-top:16px;min-height:200px}
+  .maps-reviews h4{font-size:16px;margin-bottom:10px}
   #footer{margin-top:20px;background:#0f0f0f;padding-bottom:90px}
   #footer > *{border-radius:0 !important}
   .footer{text-align:center;font-size:12px;color:#888;line-height:1.6;margin-top:20px}
-  /* TOMBOL WA MELAYANG - POJOK KANAN BAWAH, IKUT SCROLL */
   .wa{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;padding:10px 14px 10px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:99}
   .wa span{background:#fff;color:#25D366;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px}
   .wa:active{transform:scale(.95)}
-
-  /* ===== POPUP MODAL - CUMA FOTO + X ===== */
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
   .modal-overlay.show{display:flex}
   .modal-box{position:relative;background:#fff;width:100%;max-width:430px;border-radius:20px;overflow:visible;animation:fadeUp .35s ease;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -54,65 +54,28 @@
   .modal-box img{width:100%;display:block;border-radius:20px}
   .modal-close{position:absolute;right:10px;bottom:-18px;width:42px;height:42px;border:0;border-radius:50% 50% 50% 0;background:#111;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4)}
   .modal-close:active{transform:scale(.92)}
-/* ===== FIX DESKTOP - HP TETAP SAMA ===== */
 @media (min-width: 900px) {
   body { background: #e8e8e8; }
-  .phone {
-    max-width: 1140px;
-    background: #f2f2f2;
-    box-shadow: 0 0 40px rgba(0,0,0,.15);
-    padding-bottom: 20px;
-  }
+  .phone {max-width: 1140px;background: #f2f2f2;box-shadow: 0 0 40px rgba(0,0,0,.15);padding-bottom: 20px;}
   .header { padding: 26px 32px; }
   .header h1 { font-size: 28px; }
-
-  .card {
-    margin: 24px 24px 0;
-    padding: 28px;
-    border-radius: 24px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    grid-template-areas:
-      "banner promo"
-      "banner buttons";
-    gap: 24px;
-    align-items: center;
-  }
+  .card {margin: 24px 24px 0;padding: 28px;border-radius: 24px;display: grid;grid-template-columns: 1.2fr 1fr;grid-template-areas:"banner promo" "banner buttons";gap: 24px;align-items: center;}
   .banner { grid-area: banner; }
   .banner img { height: 320px; }
   .promo { grid-area: promo; margin-top: 0; }
   .promo-text h2 { font-size: 28px; }
   .promo-text ul { font-size: 16px; }
   .promo-img { width: 220px; }
-
-  /* Tombol-tombol pindah ke bawah banner */
-  .card .row {
-    grid-area: buttons;
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    margin-top: 0;
-  }
-  .card .btn.full {
-    margin-top: 0;
-    grid-column: auto;
-  }
-  /* Biar 4 tombol sejajar: 2 di row + 2 full */
+  .card .row {grid-area: buttons;grid-column: 1 / -1;display: grid;grid-template-columns: 1fr 1fr 1fr 1fr;margin-top: 0;}
+  .card .btn.full {margin-top: 0;grid-column: auto;}
   .card .row + .btn.full { grid-column: auto; }
-
-  .maps {
-    margin: 24px 24px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: center;
-  }
-  .maps h3 { grid-column: 1 / -1; }
-  .maps iframe { height: 280px; }
-
+  /* DESKTOP: MAPS KIRI, ULASAN KANAN DALAM 1 BOX */
+  .maps {margin: 24px 24px 0;display: grid;grid-template-columns: 1fr 1fr;gap: 20px;align-items: start;}
+  .maps h3 { grid-column: 1 / -1; margin-bottom:0; }
+  .maps-left iframe { height: 320px; }
+  .maps-reviews{margin-top:0;border-top:0;border-left:1px solid #eee;padding-top:0;padding-left:20px;min-height:320px}
   .wa { right: 28px; bottom: 28px; }
 }
-
 </style>
 </head>
 <body>
@@ -138,20 +101,30 @@
     <a class="btn full" href="register-bahunda.html">REGISTER BAHUNDA</a>
     <a class="btn full" href="loker.html">INFORMASI LOKER</a>
   </div>
+
+  
   <div class="maps">
     <h3>📍 Lokasi Dealer NSS Kapuas</h3>
-    <iframe src="https://www.google.com/maps?q=NSS%20Kapuas%20Palangkaraya&output=embed" loading="lazy"></iframe>
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=NSS+Kapuas+Palangkaraya" target="_blank">📍 Buka di Google Maps - Petunjuk Arah</a>
+    <div class="maps-left">
+      <iframe src="https://www.google.com/maps?q=Dealer+Honda+Nusantara+Sakti+Kapuas&output=embed" loading="lazy" title="Lokasi Dealer Honda Nusantara Sakti Kapuas"></iframe>
+      <!-- TOMBOL UDAH DIBENERIN: Pake Place ID lu -->
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=place_id:ChIJ48egUeVv5C0R1WUKOtwI9mo" target="_blank">📍 Buka di Google Maps - Petunjuk Arah</a>
+    </div>
+    <div class="maps-reviews">
+      <h4>Rating Ulasan Pelanggan Kami - 5,0 (1.792 Ulasan)</h4>
+      <!-- Elfsight Google Reviews | Untitled Google Reviews -->
+      <script src="https://elfsightcdn.com/platform.js" async></script>
+      <div class="elfsight-app-6050a9b7-8d0f-49e1-a263-c178b759818c" data-elfsight-app-lazy></div>
+    </div>
   </div>
+
   <div id="footer"></div>
 </div>
 
-<!-- TOMBOL WA MELAYANG - INI YANG KEMARIN HILANG -->
 <a class="wa tombol-wa" href="#" target="_blank" data-pesan="Halo NSS Kapuas, boleh info promo sepeda motor Honda?">
   <span>💬</span> more info /whatsapp
 </a>
 
-<!-- ===== POPUP - CUMA FOTO + X ===== -->
 <div class="modal-overlay" id="popupModal">
   <div class="modal-box">
     <a class="tombol-wa" href="#" target="_blank" data-pesan="Halo NSS Kapuas, saya lihat popup promo, boleh info lengkapnya?">
@@ -165,7 +138,6 @@
 <script>
   fetch('header.html').then(r=>r.text()).then(h=>{document.getElementById('header').innerHTML=h; if(window.pasangWA) pasangWA();});
   fetch('footer.html').then(r=>r.text()).then(f=>{document.getElementById('footer').innerHTML=f; if(window.pasangWA) pasangWA();});
-
   document.querySelectorAll('.btn, .banner').forEach(btn=>{
     btn.addEventListener('click',function(e){
       const r=document.createElement('span');
@@ -176,7 +148,6 @@
       this.appendChild(r); setTimeout(()=>r.remove(),600);
     });
   });
-
   const modal = document.getElementById('popupModal');
   const closeBtn = document.getElementById('closeModal');
   window.addEventListener('load', ()=>{
